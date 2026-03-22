@@ -1,5 +1,7 @@
 # Historical Network Analysis: The Iraqi Jewish Archive
 
+<img width="1016" height="889" alt="image" src="https://github.com/user-attachments/assets/954a631c-38ba-4b04-a497-0d2c035aaefc" />
+
 An end-to-end data engineering and NLP pipeline that transforms 79,000 pages of unstructured, translated historical documents into a fully relational Bipartite Graph Database. 
 
 ## 📖 Project Overview

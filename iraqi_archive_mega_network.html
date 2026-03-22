@@ -1,0 +1,474 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+                <link href="lib/tom-select/tom-select.css" rel="stylesheet">
+                <script src="lib/tom-select/tom-select.complete.min.js"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 900px;
+                 background-color: #1a1a1a;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+                <div id="select-menu" class="card-header">
+                    <div class="row no-gutters">
+                        <div class="col-10 pb-2">
+                            <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            onchange="selectNode([value]);"
+                            id="select-node"
+                            placeholder="Select node..."
+                            >
+                                <option selected>Select a Node by ID</option>
+                                
+                                    <option value="Ferial El-Banna">Ferial El-Banna</option>
+                                
+                                    <option value="Fatima">Fatima</option>
+                                
+                                    <option value="Fakhriya Abu Kalam">Fakhriya Abu Kalam</option>
+                                
+                                    <option value="Faiqa">Faiqa</option>
+                                
+                                    <option value="Fawzia Haidar">Fawzia Haidar</option>
+                                
+                                    <option value="Abu Bassem">Abu Bassem</option>
+                                
+                                    <option value="Dr. Raif">Dr. Raif</option>
+                                
+                                    <option value="Nabila Saleh Zaki">Nabila Saleh Zaki</option>
+                                
+                                    <option value="Naima Al-Wakil">Naima Al-Wakil</option>
+                                
+                                    <option value="Najia (Um Bushra)">Najia (Um Bushra)</option>
+                                
+                                    <option value="Adib Al-Shibli">Adib Al-Shibli</option>
+                                
+                                    <option value="Salam Mayyad">Salam Mayyad</option>
+                                
+                                    <option value="Ibrahim Allawi">Ibrahim Allawi</option>
+                                
+                                    <option value="Faeq Lakis">Faeq Lakis</option>
+                                
+                                    <option value="Dr. Ghazi Abdel Hadi">Dr. Ghazi Abdel Hadi</option>
+                                
+                                    <option value="Antoine Zahlan">Antoine Zahlan</option>
+                                
+                                    <option value="Mary Matta-El">Mary Matta-El</option>
+                                
+                                    <option value="Hassan">Hassan</option>
+                                
+                                    <option value="Karima Abdel-Razzaq">Karima Abdel-Razzaq</option>
+                                
+                                    <option value="Qutaiba">Qutaiba</option>
+                                
+                                    <option value="Khawla Afnakil">Khawla Afnakil</option>
+                                
+                                    <option value="Jinane Marjane">Jinane Marjane</option>
+                                
+                                    <option value="Zahra Al-Wajih">Zahra Al-Wajih</option>
+                                
+                                    <option value="Zakia Umm Muhammad">Zakia Umm Muhammad</option>
+                                
+                                    <option value="Adel Prague">Adel Prague</option>
+                                
+                                    <option value="Aida London">Aida London</option>
+                                
+                                    <option value="Umm Iman">Umm Iman</option>
+                                
+                                    <option value="Hanaa Berlin">Hanaa Berlin</option>
+                                
+                                    <option value="Amal Abdul Rahman">Amal Abdul Rahman</option>
+                                
+                                    <option value="Anwar al-Douri">Anwar al-Douri</option>
+                                
+                                    <option value="Rosen the Lawyer">Rosen the Lawyer</option>
+                                
+                                    <option value="Rajaa Kamal al-Din">Rajaa Kamal al-Din</option>
+                                
+                                    <option value="Rajaa al-Zanboury">Rajaa al-Zanboury</option>
+                                
+                                    <option value="Raouf al-Sabt">Raouf al-Sabt</option>
+                                
+                                    <option value="Buthaina Sharif">Buthaina Sharif</option>
+                                
+                                    <option value="Mr. Director">Mr. Director</option>
+                                
+                                    <option value="Chairman of the Administrative Committee">Chairman of the Administrative Committee</option>
+                                
+                                    <option value="Isaac Cohen">Isaac Cohen</option>
+                                
+                                    <option value="Adib Al-Fahham">Adib Al-Fahham</option>
+                                
+                                    <option value="Wansi Marie">Wansi Marie</option>
+                                
+                                    <option value="Yassin Khudair Abbas">Yassin Khudair Abbas</option>
+                                
+                                    <option value="Simha Nassim">Simha Nassim</option>
+                                
+                                    <option value="Aboud Rawa Yusuf Eliya Abdul Aziz">Aboud Rawa Yusuf Eliya Abdul Aziz</option>
+                                
+                                    <option value="Latif Al-Jawarbji">Latif Al-Jawarbji</option>
+                                
+                                    <option value="Sultan Al-Jawarbji">Sultan Al-Jawarbji</option>
+                                
+                                    <option value="Lutfi Al-Jawarbji">Lutfi Al-Jawarbji</option>
+                                
+                                    <option value="Kadhim Makki">Kadhim Makki</option>
+                                
+                                    <option value="Hassan Nazzal">Hassan Nazzal</option>
+                                
+                                    <option value="Ibrahim Ali Al-Khalid">Ibrahim Ali Al-Khalid</option>
+                                
+                                    <option value="Whinney Murray">Whinney Murray</option>
+                                
+                                    <option value="Salim Abdullah">Salim Abdullah</option>
+                                
+                                    <option value="Amin Mansour Mar'i">Amin Mansour Mar'i</option>
+                                
+                                    <option value="Taha">Taha</option>
+                                
+                                    <option value="Jaber Al-Aswad">Jaber Al-Aswad</option>
+                                
+                                    <option value="Abdul Redha">Abdul Redha</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-2 pb-2">
+                            <button type="button" class="btn btn-primary btn-block" onclick="neighbourhoodHighlight({nodes: []});">Reset Selection</button>
+                        </div>
+                    </div>
+                </div>
+            
+            
+              <div id="filter-menu" class="card-header">
+                <div class="row no-gutters">
+                  <div class="col-3 pb-2">
+                    <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            onchange="updateFilter(value, 'item')"
+                            id="select-item"
+                        >
+                        <option value="">Select a network item</option>
+                        <option value="edge">edge</option>
+                        <option value="node">node</option>
+                    </select>
+                  </div>
+                  <div class="col-3 pb-2">
+                    <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            onchange="updateFilter(value, 'property')"
+                            id="select-property"
+                        >
+                        <option value="">Select a property...</option>
+                    </select>
+                  </div>
+                  <div class="col-3 pb-2">
+                    <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            id="select-value"
+                        >
+                        <option value="">Select value(s)...</option>
+                    </select>
+                  </div>
+                  <div class="col-1 pb-2">
+                    <button type="button" class="btn btn-primary btn-block" onclick="highlightFilter(filter);">Filter</button>
+                  </div>
+                  <div class="col-2 pb-2">
+                    <button type="button" class="btn btn-primary btn-block" onclick="clearFilter(true)">Reset Selection</button>
+                  </div>
+                </div>
+              </div>
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+                  new TomSelect("#select-node",{
+                      create: false,
+                      sortField: {
+                          field: "text",
+                          direction: "asc"
+                      }
+                  });
+              
+
+              
+                  // explicitly using onItemAdd and this function as we need to save multiple values
+                  let updateValueFilter = function() {
+                      return function () {
+                      filter['value'].push(arguments[0])
+                      }
+                  }
+
+                  let valueControl = new TomSelect("#select-value",{
+                      maxItems: null,
+                      valueField: 'id',
+                      labelField: 'title',
+                      searchField: 'title',
+                      create: false,
+                      sortField: {
+                          field: "text",
+                          direction: "asc"
+                      },
+                      onItemAdd: updateValueFilter()
+                  });
+
+                  let addValues = function() {
+                      return function () {
+                          // clear the current value options and add the selected attribute values
+                          // tom-select handles duplicates
+                          let selectedProperty = arguments[0];
+                          valueControl.clear();
+                          valueControl.clearOptions();
+                          filter['value'] = []
+                          if (filter['item'] === 'node') {
+                              for (let each in allNodes) {
+                                  valueControl.addOption({
+                                      id:allNodes[each][selectedProperty],
+                                      title:allNodes[each][selectedProperty]
+                                  })
+                              }
+                          }
+                          else if (filter['item'] === 'edge') {
+                              for (let each in allEdges) {
+                                  valueControl.addOption({
+                                      id:allEdges[each][selectedProperty],
+                                      title:allEdges[each][selectedProperty]
+                                  })
+                              }
+                          }
+                      }
+                  };
+
+                  let propControl = new TomSelect("#select-property",{
+                      valueField: 'id',
+                      labelField: 'title',
+                      searchField: 'title',
+                      create: false,
+                      sortField: {
+                          field: "text",
+                          direction: "asc"
+                      },
+                      onItemAdd: addValues()
+                  });
+
+                  let addProperties = function() {
+                      return function () {
+                          // loops through the selected network item and adds the attributes to dropdown
+                          // tom-select handles duplicates
+                          clearFilter(false)
+                          if (arguments[0] === 'edge') {
+                              for (let each in allEdges) {
+                                  if (allEdges.hasOwnProperty(each)) {
+                                      for (let eachProp in allEdges[each]) {
+                                          if (allEdges[each].hasOwnProperty(eachProp)) {
+                                              propControl.addOption({id: eachProp, title: eachProp})
+                                          }
+                                      }
+                                  }
+                              }
+                          }
+                          else if (arguments[0] === 'node') {
+                              for (let each in allNodes) {
+                                  if (allNodes.hasOwnProperty(each)) {
+                                      for (let eachProp in allNodes[each]) {
+                                          if (allNodes[each].hasOwnProperty(eachProp)
+                                              && (eachProp !== 'hidden' && eachProp !== 'savedLabel'
+                                                  && eachProp !== 'hiddenLabel')) {
+                                              propControl.addOption({id: eachProp, title: eachProp})
+
+                                          }
+                                      }
+                                  }
+                              }
+                          }
+                      }
+                  };
+
+                  let itemControl = new TomSelect("#select-item",{
+                      create: false,
+                      sortField:{
+                          field: "text",
+                          direction: "asc"
+                      },
+                      onItemAdd: addProperties()
+                  });
+
+                  function clearFilter(reset) {
+                      // utility function to clear all the selected filter options
+                      // if reset is set to true, the existing filter will be removed
+                      // else, only the dropdown options are cleared
+                      propControl.clear();
+                      propControl.clearOptions();
+                      valueControl.clear();
+                      valueControl.clearOptions();
+                      filter = {
+                          item : '',
+                          property : '',
+                          value : []
+                      }
+                      if (reset) {
+                          itemControl.clear();
+                          filterHighlight({nodes: []})
+                      }
+                  }
+
+                  function updateFilter(value, key) {
+                      // key could be 'item' or 'property' and value is as selected in dropdown
+                      filter[key] = value
+                  }
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#3498db", "font": {"color": "white"}, "id": "Ferial El-Banna", "label": "Ferial El-Banna", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Fatima", "label": "Fatima", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Fakhriya Abu Kalam", "label": "Fakhriya Abu Kalam", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Faiqa", "label": "Faiqa", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Fawzia Haidar", "label": "Fawzia Haidar", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Abu Bassem", "label": "Abu Bassem", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Dr. Raif", "label": "Dr. Raif", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Nabila Saleh Zaki", "label": "Nabila Saleh Zaki", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Naima Al-Wakil", "label": "Naima Al-Wakil", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Najia (Um Bushra)", "label": "Najia (Um Bushra)", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Adib Al-Shibli", "label": "Adib Al-Shibli", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Salam Mayyad", "label": "Salam Mayyad", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Ibrahim Allawi", "label": "Ibrahim Allawi", "shape": "dot", "size": 15, "title": "Lawyer"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Faeq Lakis", "label": "Faeq Lakis", "shape": "dot", "size": 15, "title": "Secretary of the Alliance"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Dr. Ghazi Abdel Hadi", "label": "Dr. Ghazi Abdel Hadi", "shape": "dot", "size": 15, "title": "Doctor"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Antoine Zahlan", "label": "Antoine Zahlan", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Mary Matta-El", "label": "Mary Matta-El", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Hassan", "label": "Hassan", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Karima Abdel-Razzaq", "label": "Karima Abdel-Razzaq", "shape": "dot", "size": 15, "title": "Doctor"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Qutaiba", "label": "Qutaiba", "shape": "dot", "size": 15, "title": "Doctor"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Khawla Afnakil", "label": "Khawla Afnakil", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Jinane Marjane", "label": "Jinane Marjane", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Zahra Al-Wajih", "label": "Zahra Al-Wajih", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Zakia Umm Muhammad", "label": "Zakia Umm Muhammad", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Adel Prague", "label": "Adel Prague", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Aida London", "label": "Aida London", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Umm Iman", "label": "Umm Iman", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Hanaa Berlin", "label": "Hanaa Berlin", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Amal Abdul Rahman", "label": "Amal Abdul Rahman", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Anwar al-Douri", "label": "Anwar al-Douri", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Rosen the Lawyer", "label": "Rosen the Lawyer", "shape": "dot", "size": 15, "title": "Lawyer"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Rajaa Kamal al-Din", "label": "Rajaa Kamal al-Din", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Rajaa al-Zanboury", "label": "Rajaa al-Zanboury", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Raouf al-Sabt", "label": "Raouf al-Sabt", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Buthaina Sharif", "label": "Buthaina Sharif", "shape": "dot", "size": 15, "title": "Student"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Mr. Director", "label": "Mr. Director", "shape": "dot", "size": 15, "title": "Director"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Chairman of the Administrative Committee", "label": "Chairman of the Administrative Committee", "shape": "dot", "size": 15, "title": "Chairman"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Isaac Cohen", "label": "Isaac Cohen", "shape": "dot", "size": 15, "title": "Director"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Adib Al-Fahham", "label": "Adib Al-Fahham", "shape": "dot", "size": 15, "title": "Director of Central Telephones"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Wansi Marie", "label": "Wansi Marie", "shape": "dot", "size": 15, "title": "Associate"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Yassin Khudair Abbas", "label": "Yassin Khudair Abbas", "shape": "dot", "size": 15, "title": "Employee"}, {"color": "#e74c3c", "font": {"color": "white"}, "id": "Simha Nassim", "label": "Simha Nassim", "shape": "dot", "size": 25, "title": "Principal"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Aboud Rawa Yusuf Eliya Abdul Aziz", "label": "Aboud Rawa Yusuf Eliya Abdul Aziz", "shape": "dot", "size": 15, "title": "Student"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Latif Al-Jawarbji", "label": "Latif Al-Jawarbji", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Sultan Al-Jawarbji", "label": "Sultan Al-Jawarbji", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Lutfi Al-Jawarbji", "label": "Lutfi Al-Jawarbji", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Kadhim Makki", "label": "Kadhim Makki", "shape": "dot", "size": 15, "title": "Guard"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Hassan Nazzal", "label": "Hassan Nazzal", "shape": "dot", "size": 15, "title": "Employee"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Ibrahim Ali Al-Khalid", "label": "Ibrahim Ali Al-Khalid", "shape": "dot", "size": 15, "title": "Vehicle Owner"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Whinney Murray", "label": "Whinney Murray", "shape": "dot", "size": 15, "title": "Statutory Auditor"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Salim Abdullah", "label": "Salim Abdullah", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#f1c40f", "font": {"color": "white"}, "id": "Amin Mansour Mar\u0027i", "label": "Amin Mansour Mar\u0027i", "shape": "dot", "size": 20, "title": "Teacher"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Taha", "label": "Taha", "shape": "dot", "size": 15, "title": "Individual"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Jaber Al-Aswad", "label": "Jaber Al-Aswad", "shape": "dot", "size": 15, "title": "Mayor"}, {"color": "#3498db", "font": {"color": "white"}, "id": "Abdul Redha", "label": "Abdul Redha", "shape": "dot", "size": 15, "title": "Individual"}]);
+                  edges = new vis.DataSet([]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "repulsion": {
+            "centralGravity": 0.2,
+            "damping": 0.09,
+            "nodeDistance": 200,
+            "springConstant": 0.05,
+            "springLength": 250
+        },
+        "solver": "repulsion",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+                    network.on("selectNode", neighbourhoodHighlight);
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

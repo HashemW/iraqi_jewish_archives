@@ -1,0 +1,19 @@
+# Ignore API Keys and Environment Variables
+.env
+keys.py
+
+# Ignore Massive Data Folders
+perfect_archive_text/
+graph_json_nodes_400/
+graph_json_nodes_full/
+upload_batches/
+lib/
+# Ignore Massive Batch Files
+*.jsonl
+
+# Ignore Python Caches
+__pycache__/
+*.pyc
+
+# Ignore Neo4j local data (if applicable)
+data/
